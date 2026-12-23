@@ -22,9 +22,15 @@ search:
 # Enabled engines, 2026-12-23: the four engines enabled by default
 # (brave, duckduckgo, google cse, wikidata) were all blocked or
 # rate-limited from the alpine IP, so /v1/search answered
-# search_degraded with zero results. Bing answered 10/10 on a
-# five-query test from the same host. Presearch also answered but
-# returned 0 on two queries, so it stays disabled.
+# search_degraded with zero results. Tested from the same host over
+# 12 queries: bing answered 10/10 on 11 queries and 0 on one
+# ("portainer api stack redeploy"), seznam and yandex answered
+# on all 12. The three together cover each other's zero-result
+# responses. Presearch returned 0 on all 12 and stays disabled.
 engines:
   - name: bing
+    disabled: false
+  - name: seznam
+    disabled: false
+  - name: yandex
     disabled: false
