@@ -18,3 +18,13 @@ search:
   formats:
     - html
     - json
+
+# Enabled engines, 2026-12-23: the four engines enabled by default
+# (brave, duckduckgo, google cse, wikidata) were all blocked or
+# rate-limited from the alpine IP, so /v1/search answered
+# search_degraded with zero results. Bing answered 10/10 on a
+# five-query test from the same host. Presearch also answered but
+# returned 0 on two queries, so it stays disabled.
+engines:
+  - name: bing
+    disabled: false
